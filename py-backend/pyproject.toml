@@ -1,0 +1,28 @@
+[project]
+name = "financial-agent-backend"
+version = "0.1.0"
+description = "Python backend for the Financial Analysis Agent"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "boto3",
+    "botocore",
+    "typing-extensions",
+    "python-dotenv",
+    "langgraph",
+    "mcp",
+    "yfinance>=0.2.58",
+    "duckduckgo-search",
+    "setuptools",
+    "aiohttp",
+    "strands-agents",
+    "strands-agents-tools",
+    "python-docx",
+    "matplotlib",
+    "numpy",
+]
+
+[tool.uv]
+package = false
