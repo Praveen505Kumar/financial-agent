@@ -4,7 +4,7 @@ import time
 
 import pandas as pd
 import yfinance as yf
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 # Configure logging
 logging.basicConfig(
@@ -12,8 +12,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger("financial-analysis-server")
 
-# Initialize FastMCP server
-mcp = FastMCP("financial-analysis", log_level="INFO")
+# Initialize MCPServer server
+mcp = MCPServer("financial-analysis", log_level="INFO")
 
 # Rate limiting implementation
 RATE_LIMIT = {"per_minute": 10, "per_day": 300}
@@ -519,11 +519,10 @@ def main():
 
     args = parser.parse_args()
 
-    mcp.settings.port = args.port
     logger.info(
         f"Starting Financial Analysis server with Streamable HTTP transport on port {args.port}"
     )
-    mcp.run(transport="streamable-http")
+    mcp.run(transport="streamable-http", port=args.port)
 
 
 if __name__ == "__main__":
