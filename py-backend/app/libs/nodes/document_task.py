@@ -132,7 +132,7 @@ async def analyze_document_request(query: str, session_id: str) -> dict[str, Any
         messages = [{"role": "user", "content": [{"text": analysis_prompt}]}]
 
         response = await bedrock_client.invoke_model_async(
-            modelId="anthropic.claude-haiku-5-5",
+            modelId="global.amazon.nova-2-lite-v1:0",
             contentType="application/json",
             accept="application/json",
             body={

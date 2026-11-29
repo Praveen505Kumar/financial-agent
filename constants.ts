@@ -6,7 +6,7 @@ export const models = [
     name: "Claude 5.5 Sonnet",
   },
   { id: "us.amazon.nova-pro-v1:0", name: "Nova Pro" },
-  { id: "us.amazon.nova-premier-v1:0", name: "Nova Premier" },
+  { id: "global.global.amazon.nova-2-lite-v1:0", name: "Nova 2 Lite" },
   { id: "us.writer.palmyra-x5-v1:0", name: "Palmyra X5" },
   { id: "us.meta.llama4-maverick-17b-instruct-v1:0", name: "Llama 4 Maverick" },
 ];

@@ -19,7 +19,7 @@ async def execute_financial_analysis(state: GraphState) -> GraphState:
     new_state = state.copy()
     query = new_state.get("extracted_text", "")
     session_id = new_state.get("session_id")
-    model = new_state.get("model", "anthropic.claude-haiku-5-5")
+    model = new_state.get("model", "global.amazon.nova-2-lite-v1:0")
     server_urls = new_state.get("server_urls", [])
     stream_enabled = new_state.get("streaming_enabled", True)
 

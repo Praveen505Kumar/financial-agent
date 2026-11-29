@@ -99,7 +99,7 @@ def classify_request(state: GraphState) -> GraphState:
     new_state = state.copy()
     session_id = new_state.get("session_id")
     extracted_text = new_state.get("extracted_text", "")
-    model = new_state.get("model", "anthropic.claude-haiku-5-5")
+    model = new_state.get("model", "global.amazon.nova-2-lite-v1:0")
     region = new_state.get("region", "us-east-1")
 
     if "metadata" not in new_state:

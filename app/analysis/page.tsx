@@ -9,7 +9,7 @@ import TopNavBar from "@/components/TopNavBar";
 export default function AIChat() {
   const [selectedRegion, setSelectedRegion] = useState("us-east-1");
   const [selectedModel, setSelectedModel] = useState(
-    "anthropic.claude-haiku-5-5",
+    "global.amazon.nova-2-lite-v1:0",
   );
   const {
     messages,
