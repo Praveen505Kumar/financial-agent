@@ -162,7 +162,7 @@ async def validate_session(session_id: str, request: Request):
             return {"valid": True}
 
         try:
-            region = request.query_params.get("region", "us-west-2")
+            region = request.query_params.get("region", "us-east-1")
             clients = get_or_create_clients(region)
             bedrock_agent_client = clients["bedrock_agent_client"]
 

@@ -25,7 +25,7 @@ The Financial Analysis Agent is an AI-powered assistant designed to handle a wid
 
 ### Advanced AI Architecture
 - **LangGraph + Strands Integration**: Combines LangGraph's workflow management with Strands Agent's tool orchestration
-- **AWS Bedrock Integration**: Powered by Claude 3.7 Sonnet and other advanced language models
+- **AWS Bedrock Integration**: Powered by Claude Haiku 5.5 and other advanced language models
 - **Streaming Responses**: Real-time thought process visibility with buffered reasoning display
 
 ### Modular MCP Integration

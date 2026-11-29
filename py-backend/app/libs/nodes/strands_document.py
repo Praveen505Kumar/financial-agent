@@ -61,9 +61,7 @@ async def execute_document_generation(state: GraphState) -> GraphState:
             return new_state
 
         # Create the Strands agent
-        model = BedrockModel(
-            model_id="anthropic.claude-3-5-sonnet-20241022-v2:0", region="us-west-2"
-        )
+        model = BedrockModel(model_id="anthropic.claude-haiku-5-5", region="us-east-1")
 
         # Use MCPClientContext for managing connections like in strands_reasoning
         client_context = MCPClientContext(mcp_clients)

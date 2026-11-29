@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 bedrock_clients = {}
 bedrock_agent_clients = {}
 bedrock_session_savers = {}
-default_region = "us-west-2"
+default_region = "us-east-1"
 
 
 def extract_message_content(message: dict[str, Any]):
