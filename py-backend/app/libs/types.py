@@ -1,30 +1,45 @@
-from typing import Dict, List, Literal, Optional, TypedDict, Any
+from typing import Any, Literal, TypedDict
+
 from langgraph.graph import END
 
+
 class GraphState(TypedDict, total=False):
-    messages: List[Dict[str, Any]]
-    route_to: Optional[Literal["file_processing", "direct_response", "financial_analysis", "llm_router", END, "prepare_analysis", "perform_reasoning", "tool_executor", "format_response"]]
+    messages: list[dict[str, Any]]
+    route_to: (
+        Literal[
+            "file_processing",
+            "direct_response",
+            "financial_analysis",
+            "llm_router",
+            END,
+            "prepare_analysis",
+            "perform_reasoning",
+            "tool_executor",
+            "format_response",
+        ]
+        | None
+    )
     model: str
     model_id: str
     region: str
-    file_data: Optional[Dict[str, Any]]
+    file_data: dict[str, Any] | None
     extracted_text: str
-    llm_classification: Optional[str]
-    response: Optional[str]
-    answer: Optional[str]
-    metadata: Dict[str, Any]
-    session_id: Optional[str]
-    thought_callback: Optional[Any]
-    action_groups: List[Dict[str, Any]]
-    tool_server_mapping: Dict[str, str]
+    llm_classification: str | None
+    response: str | None
+    answer: str | None
+    metadata: dict[str, Any]
+    session_id: str | None
+    thought_callback: Any | None
+    action_groups: list[dict[str, Any]]
+    tool_server_mapping: dict[str, str]
     query: str
     instruction: str
-    server_urls: List[str]
-    thought_history: List[Dict[str, Any]]
+    server_urls: list[str]
+    thought_history: list[dict[str, Any]]
     analyzer: Any
-    next: Optional[str]
-    invocation_id: Optional[str]
-    tool_result: Optional[Dict[str, Any]]
-    tool_error: Optional[str]
-    return_control_info: Optional[Dict[str, Any]]
-    tool_execution: Optional[Dict[str, Any]]
+    next: str | None
+    invocation_id: str | None
+    tool_result: dict[str, Any] | None
+    tool_error: str | None
+    return_control_info: dict[str, Any] | None
+    tool_execution: dict[str, Any] | None
