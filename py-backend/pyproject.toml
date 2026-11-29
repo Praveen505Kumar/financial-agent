@@ -8,7 +8,7 @@ dependencies = [
     "uvicorn",
     "pydantic",
     "boto3",
-    "botocore",
+    "botocore[crt]",
     "typing-extensions",
     "python-dotenv",
     "langgraph",
