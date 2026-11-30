@@ -1,35 +1,44 @@
 "use client";
 
 import React, { useState } from "react";
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogDescription, 
-  DialogFooter, 
-  DialogHeader, 
-  DialogTitle 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { useMCPServers, MCPServer } from "@/hooks/useMCPServers";
-import { AlertCircle, CheckCircle, Loader2, RefreshCw, Trash2 } from "lucide-react";
+import { useMCPServers, MCPServer } from "@/frontend/hooks/useMCPServers";
+import {
+  AlertCircle,
+  CheckCircle,
+  Loader2,
+  RefreshCw,
+  Trash2,
+} from "lucide-react";
 
 interface MCPServerSettingsProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-export default function MCPServerSettings({ isOpen, onClose }: MCPServerSettingsProps) {
-  const { 
-    servers, 
-    addServer, 
-    removeServer, 
+export default function MCPServerSettings({
+  isOpen,
+  onClose,
+}: MCPServerSettingsProps) {
+  const {
+    servers,
+    addServer,
+    removeServer,
     toggleServerActive,
-    retestServerConnection 
+    retestServerConnection,
   } = useMCPServers();
-  
+
   const [newServerName, setNewServerName] = useState("");
   const [newServerHostname, setNewServerHostname] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -83,7 +92,7 @@ export default function MCPServerSettings({ isOpen, onClose }: MCPServerSettings
           {/* Adding MCP Server */}
           <div className="space-y-4 border-b pb-4">
             <h3 className="text-sm font-medium">Add New MCP Server</h3>
-            
+
             <div className="grid grid-cols-1 gap-3">
               <div className="flex flex-col space-y-1.5">
                 <Label htmlFor="server-name">Server Name</Label>
@@ -94,7 +103,7 @@ export default function MCPServerSettings({ isOpen, onClose }: MCPServerSettings
                   placeholder="e.g. US West MCP Server"
                 />
               </div>
-              
+
               <div className="flex flex-col space-y-1.5">
                 <Label htmlFor="server-hostname">Hostname</Label>
                 <Input
@@ -112,8 +121,8 @@ export default function MCPServerSettings({ isOpen, onClose }: MCPServerSettings
                 </div>
               )}
 
-              <Button 
-                onClick={handleAddServer} 
+              <Button
+                onClick={handleAddServer}
                 disabled={isSubmitting}
                 className="w-full"
               >
@@ -129,22 +138,24 @@ export default function MCPServerSettings({ isOpen, onClose }: MCPServerSettings
           <div className="space-y-2">
             <h3 className="text-sm font-medium">Registered MCP Servers</h3>
             {servers.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No registered MCP servers.</p>
+              <p className="text-sm text-muted-foreground">
+                No registered MCP servers.
+              </p>
             ) : (
               <div className="space-y-3">
                 {servers.map((server) => (
-                  <div 
-                    key={server.id} 
+                  <div
+                    key={server.id}
                     className="flex items-center justify-between p-3 border rounded-md"
                   >
                     <div className="flex items-center gap-3">
-                      <Checkbox 
+                      <Checkbox
                         checked={server.isActive}
                         onCheckedChange={() => toggleServerActive(server.id)}
                         id={`server-${server.id}`}
                       />
                       <div className="space-y-0.5">
-                        <Label 
+                        <Label
                           htmlFor={`server-${server.id}`}
                           className="text-sm font-medium cursor-pointer"
                         >
@@ -161,10 +172,12 @@ export default function MCPServerSettings({ isOpen, onClose }: MCPServerSettings
                             </span>
                           )}
                         </Label>
-                        <p className="text-xs text-muted-foreground">{server.hostname}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {server.hostname}
+                        </p>
                       </div>
                     </div>
-                    
+
                     <div className="flex items-center gap-2">
                       <Button
                         variant="outline"
@@ -179,7 +192,7 @@ export default function MCPServerSettings({ isOpen, onClose }: MCPServerSettings
                         )}
                         <span className="sr-only">Test Connection</span>
                       </Button>
-                      
+
                       <Button
                         variant="ghost"
                         size="sm"

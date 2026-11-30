@@ -1,14 +1,37 @@
-import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardFooter, CardTitle, CardDescription } from "@/components/ui/card";
+import React, { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardFooter,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Send, Paperclip, MessageCircleQuestion, ChartArea, FileInput, RefreshCw, Settings, Moon, Sun, Trash2 } from "lucide-react";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  Send,
+  Paperclip,
+  MessageCircleQuestion,
+  ChartArea,
+  FileInput,
+  RefreshCw,
+  Settings,
+  Moon,
+  Sun,
+  Trash2,
+} from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import FilePreview from "@/components/FilePreview";
 import { MessageComponent } from "@/components/MessageComponent";
-import type { Message, Model, FileUpload } from '@/types/chat';
-import { useAutoScroll } from "@/hooks/useAutoScroll";
+import type { Message, Model, FileUpload } from "@/types/chat";
+import { useAutoScroll } from "@/frontend/hooks/useAutoScroll";
 import { useTheme } from "next-themes";
 import MCPServerSettings from "@/components/MCPServerSettings";
 
@@ -34,26 +57,26 @@ interface ChatProps {
 }
 
 const ThinkingIndicator: React.FC = () => {
-    return (
-      <div className="flex flex-col space-y-3 p-4 bg-gradient-to-r from-blue-50 via-gray-50 to-gray-100 dark:from-blue-950/30 dark:via-gray-800/80 dark:to-gray-900 rounded-lg border border-blue-100 dark:border-blue-900/50 shadow-soft animate-expand-in">
-        <div className="flex items-center justify-between">
-          <div className="text-gray-700 dark:text-gray-200 font-medium flex items-center">
-            <div className="relative mr-3">
-              <div className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin"></div>
-              <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-primary rounded-full transform -translate-x-1/2 -translate-y-1/2"></div>
-            </div>
-            <span className="font-semibold">Analyzing data...</span>
+  return (
+    <div className="flex flex-col space-y-3 p-4 bg-gradient-to-r from-blue-50 via-gray-50 to-gray-100 dark:from-blue-950/30 dark:via-gray-800/80 dark:to-gray-900 rounded-lg border border-blue-100 dark:border-blue-900/50 shadow-soft animate-expand-in">
+      <div className="flex items-center justify-between">
+        <div className="text-gray-700 dark:text-gray-200 font-medium flex items-center">
+          <div className="relative mr-3">
+            <div className="w-6 h-6 border-2 border-primary/30 border-t-primary rounded-full animate-spin"></div>
+            <div className="absolute top-1/2 left-1/2 w-2 h-2 bg-primary rounded-full transform -translate-x-1/2 -translate-y-1/2"></div>
           </div>
-        </div>
-        
-        <div className="space-y-2">
-          <div className="h-2 bg-gray-200 dark:bg-gray-600 rounded-full w-3/4 animate-pulse"></div>
-          <div className="h-2 bg-gray-200 dark:bg-gray-600 rounded-full w-1/2 animate-pulse"></div>
-          <div className="h-2 bg-gray-200 dark:bg-gray-600 rounded-full w-5/6 animate-pulse"></div>
+          <span className="font-semibold">Analyzing data...</span>
         </div>
       </div>
-    );
-  };   
+
+      <div className="space-y-2">
+        <div className="h-2 bg-gray-200 dark:bg-gray-600 rounded-full w-3/4 animate-pulse"></div>
+        <div className="h-2 bg-gray-200 dark:bg-gray-600 rounded-full w-1/2 animate-pulse"></div>
+        <div className="h-2 bg-gray-200 dark:bg-gray-600 rounded-full w-5/6 animate-pulse"></div>
+      </div>
+    </div>
+  );
+};
 
 const Chat: React.FC<ChatProps> = ({
   messages,
@@ -65,7 +88,7 @@ const Chat: React.FC<ChatProps> = ({
   models,
   regions,
   isThinking,
-  fileInputRef,  
+  fileInputRef,
   onInputChange,
   onKeyDown,
   onSubmit,
@@ -79,7 +102,7 @@ const Chat: React.FC<ChatProps> = ({
   const messagesEndRef = useAutoScroll([messages, isLoading, isThinking]);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const { theme, setTheme } = useTheme();
-  
+
   // Function to open MCP settings modal
   const onMCPSettingsOpen = () => setIsSettingsOpen(true);
 
@@ -91,12 +114,17 @@ const Chat: React.FC<ChatProps> = ({
             {messages.length > 0 && (
               <>
                 <Avatar className="w-8 h-8">
-                  <AvatarImage src="/bedrock-logo.png" alt="AI Assistant Avatar" />
+                  <AvatarImage
+                    src="/bedrock-logo.png"
+                    alt="AI Assistant Avatar"
+                  />
                   <AvatarFallback>AI</AvatarFallback>
                 </Avatar>
                 <div>
                   <CardTitle className="text-base">Assistant</CardTitle>
-                  <CardDescription className="text-xs">Powered by Bedrock</CardDescription>
+                  <CardDescription className="text-xs">
+                    Powered by Bedrock
+                  </CardDescription>
                 </div>
               </>
             )}
@@ -111,7 +139,10 @@ const Chat: React.FC<ChatProps> = ({
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 {regions.map((region) => (
-                  <DropdownMenuItem key={region.id} onSelect={() => setSelectedRegion(region.id)}>
+                  <DropdownMenuItem
+                    key={region.id}
+                    onSelect={() => setSelectedRegion(region.id)}
+                  >
                     {region.name}
                   </DropdownMenuItem>
                 ))}
@@ -126,27 +157,35 @@ const Chat: React.FC<ChatProps> = ({
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 {models.map((model) => (
-                  <DropdownMenuItem key={model.id} onSelect={() => setSelectedModel(model.id)}>
+                  <DropdownMenuItem
+                    key={model.id}
+                    onSelect={() => setSelectedModel(model.id)}
+                  >
                     {model.name}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            
+
             <Button
               variant="outline"
               size="sm"
               onClick={onMCPSettingsOpen}
               title="MCP Server Settings"
-              className="h-8 text-xs flex gap-1 items-center">
+              className="h-8 text-xs flex gap-1 items-center"
+            >
               <Settings className="h-3.5 w-3.5" />
               <span>Tool</span>
             </Button>
-            
+
             {/* Theme button moved from footer to header */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm" className="h-8 text-xs flex gap-1 items-center">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-8 text-xs flex gap-1 items-center"
+                >
                   <div className="relative flex items-center justify-center w-3.5 h-3.5">
                     <Sun className="h-3.5 w-3.5 absolute rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
                     <Moon className="h-3.5 w-3.5 absolute rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
@@ -166,7 +205,7 @@ const Chat: React.FC<ChatProps> = ({
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            
+
             {/* Clear Chat button moved from footer to header */}
             <Button
               variant="outline"
@@ -188,44 +227,66 @@ const Chat: React.FC<ChatProps> = ({
             <div className="relative mb-6 group">
               <div className="absolute -inset-1 bg-gradient-to-r from-primary to-blue-600 rounded-full opacity-75 blur-sm group-hover:opacity-100 transition duration-500 group-hover:duration-200"></div>
               <Avatar className="w-16 h-16 relative">
-                <AvatarImage src="/bedrock-logo.png" alt="AI Assistant Avatar" width={64} height={64} className="animate-pulse-subtle" />
+                <AvatarImage
+                  src="/bedrock-logo.png"
+                  alt="AI Assistant Avatar"
+                  width={64}
+                  height={64}
+                  className="animate-pulse-subtle"
+                />
               </Avatar>
             </div>
-            <h2 className="text-2xl font-medium mb-2 text-gray-900 dark:text-gray-50 tracking-tight heading-font animate-fade-in">Financial Assistant</h2>
-            <p className="text-gray-500 dark:text-gray-400 mb-10 text-center animate-fade-in delay-100">Analyze financial data and answer market questions.</p>
-            
+            <h2 className="text-2xl font-medium mb-2 text-gray-900 dark:text-gray-50 tracking-tight heading-font animate-fade-in">
+              Financial Assistant
+            </h2>
+            <p className="text-gray-500 dark:text-gray-400 mb-10 text-center animate-fade-in delay-100">
+              Analyze financial data and answer market questions.
+            </p>
+
             <div className="grid grid-cols-1 gap-5 w-full">
               <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800/20 dark:to-gray-900/40 rounded-xl border border-gray-100 dark:border-gray-800 hover-lift shadow-soft animate-fade-in delay-100">
                 <div className="w-10 h-10 flex items-center justify-center rounded-full bg-blue-50 dark:bg-blue-900/30">
                   <MessageCircleQuestion className="text-blue-500 dark:text-blue-400 w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-medium text-gray-900 dark:text-gray-50 mb-1">Market Analysis</h3>
-                  <p className="text-gray-500 dark:text-gray-400 text-sm">Ask about stocks, trends, and financial performance.</p>
+                  <h3 className="font-medium text-gray-900 dark:text-gray-50 mb-1">
+                    Market Analysis
+                  </h3>
+                  <p className="text-gray-500 dark:text-gray-400 text-sm">
+                    Ask about stocks, trends, and financial performance.
+                  </p>
                 </div>
               </div>
-              
+
               <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800/20 dark:to-gray-900/40 rounded-xl border border-gray-100 dark:border-gray-800 hover-lift shadow-soft animate-fade-in delay-200">
                 <div className="w-10 h-10 flex items-center justify-center rounded-full bg-green-50 dark:bg-green-900/30">
                   <ChartArea className="text-green-500 dark:text-green-400 w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-medium text-gray-900 dark:text-gray-50 mb-1">Data Visualization</h3>
-                  <p className="text-gray-500 dark:text-gray-400 text-sm">Generate charts from your financial data.</p>
+                  <h3 className="font-medium text-gray-900 dark:text-gray-50 mb-1">
+                    Data Visualization
+                  </h3>
+                  <p className="text-gray-500 dark:text-gray-400 text-sm">
+                    Generate charts from your financial data.
+                  </p>
                 </div>
               </div>
-              
+
               <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800/20 dark:to-gray-900/40 rounded-xl border border-gray-100 dark:border-gray-800 hover-lift shadow-soft animate-fade-in delay-300">
                 <div className="w-10 h-10 flex items-center justify-center rounded-full bg-purple-50 dark:bg-purple-900/30">
                   <FileInput className="text-purple-500 dark:text-purple-400 w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-medium text-gray-900 dark:text-gray-50 mb-1">File Analysis</h3>
-                  <p className="text-gray-500 dark:text-gray-400 text-sm">Upload CSVs, PDFs, or images for analysis.</p>
+                  <h3 className="font-medium text-gray-900 dark:text-gray-50 mb-1">
+                    File Analysis
+                  </h3>
+                  <p className="text-gray-500 dark:text-gray-400 text-sm">
+                    Upload CSVs, PDFs, or images for analysis.
+                  </p>
                 </div>
               </div>
             </div>
-            
+
             <div className="mt-10 text-sm text-gray-400 dark:text-gray-500 text-center">
               Tip: Be specific with your financial questions for better results.
             </div>
@@ -251,7 +312,10 @@ const Chat: React.FC<ChatProps> = ({
         <form onSubmit={onSubmit} className="w-full">
           <div className="flex flex-col space-y-2">
             {currentUpload && (
-              <FilePreview file={currentUpload} onRemove={() => setCurrentUpload(null)} />
+              <FilePreview
+                file={currentUpload}
+                onRemove={() => setCurrentUpload(null)}
+              />
             )}
             <div className="flex items-end space-x-2">
               <div className="flex-1 relative">
@@ -275,9 +339,11 @@ const Chat: React.FC<ChatProps> = ({
                   rows={1}
                 />
               </div>
-              <Button 
-                type="submit" 
-                disabled={isLoading || isThinking || (!input.trim() && !currentUpload)} 
+              <Button
+                type="submit"
+                disabled={
+                  isLoading || isThinking || (!input.trim() && !currentUpload)
+                }
                 className="h-[48px] btn-hover bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 dark:from-blue-600 dark:to-blue-700 dark:hover:from-blue-700 dark:hover:to-blue-800 text-white px-5 rounded-lg shadow-md hover:shadow-lg transition-all duration-300"
               >
                 <Send className="h-4 w-4 mr-1" />
@@ -287,19 +353,34 @@ const Chat: React.FC<ChatProps> = ({
           </div>
           <div className="flex justify-end mt-2 text-xs text-gray-400 dark:text-gray-500">
             <div className="flex items-center space-x-3">
-              <span><kbd className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500">Enter</kbd> Send</span>
-              <span><kbd className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500">Shift+Enter</kbd> New line</span>
+              <span>
+                <kbd className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500">
+                  Enter
+                </kbd>{" "}
+                Send
+              </span>
+              <span>
+                <kbd className="px-1 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500">
+                  Shift+Enter
+                </kbd>{" "}
+                New line
+              </span>
             </div>
           </div>
-          <input type="file" ref={fileInputRef} className="hidden" onChange={onFileSelect} />
+          <input
+            type="file"
+            ref={fileInputRef}
+            className="hidden"
+            onChange={onFileSelect}
+          />
           {/* Theme and Clear Chat buttons removed from here - moved to header */}
         </form>
       </CardFooter>
-      
+
       {/* MCP Settings Modal */}
-      <MCPServerSettings 
-        isOpen={isSettingsOpen} 
-        onClose={() => setIsSettingsOpen(false)} 
+      <MCPServerSettings
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
       />
     </Card>
   );

@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import Chat from "@/components/Chat";
 import ThoughtProcess from "@/components/ThoughtProcess";
-import { useChat } from "@/hooks/useChat";
+import { useChat } from "@/frontend/hooks/useChat";
 import { models, regions } from "@/constants";
 import TopNavBar from "@/components/TopNavBar";
 

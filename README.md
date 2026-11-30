@@ -2,7 +2,7 @@
 
 > An intelligent financial assistant powered by LangGraph, Strands Agent, and AWS Bedrock with MCP integration.
 
-![Thought Process](public/thought_process.svg)
+![Thought Process](frontend/public/thought_process.svg)
 
 ## Table of Contents
 
@@ -160,9 +160,9 @@ Also set the region you want to use, for example `AWS_REGION=us-east-1`, and mak
 
 4. Watch the thought process panel to follow the agent's reasoning, and use the download buttons for generated documents.
 
-![Stock Prices](public/reliance_analysis.png)
-![Financial Search](public/reliance_analysis.png)
-![Visualization](public/visualization.png)
+![Stock Prices](frontend/public/reliance_analysis.png)
+![Financial Search](frontend/public/reliance_analysis.png)
+![Visualization](frontend/public/visualization.png)
 
 ## MCP Servers
 
@@ -182,7 +182,7 @@ The agent's capabilities come from MCP servers. Out of the box it includes:
 2. Enter a server name and hostname in the **MCP Server Settings** dialog.
 3. Click **Add and Test Server** to validate the connection.
 
-![MCP Settings](public/mcp_settings.png)
+![MCP Settings](frontend/public/mcp_settings.png)
 
 ## Project Structure
 
@@ -196,7 +196,7 @@ financial-agent/
 ├── services/             # Frontend service layer
 ├── types/                # TypeScript type definitions
 ├── utils/                # Frontend utilities
-├── public/               # Static assets and screenshots
+├── frontend/public/               # Static assets and screenshots
 ├── config.ts             # App configuration
 ├── constants.ts          # Shared constants
 ├── py-backend/           # Python backend (FastAPI)
