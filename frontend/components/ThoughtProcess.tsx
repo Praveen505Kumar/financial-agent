@@ -18,8 +18,8 @@ import {
   RefreshCw,
 } from "lucide-react";
 import type { AnalyzeAPIResponse } from "@/types/chat";
-import useThoughtProcess from "@/frontend/hooks/useThoughtProcess";
-import { useAutoScroll } from "@/frontend/hooks/useAutoScroll";
+import useThoughtProcess from "@/hooks/useThoughtProcess";
+import { useAutoScroll } from "@/hooks/useAutoScroll";
 import { subscribeToEvent } from "@/services/eventService";
 
 interface ThoughtProcessProps {
@@ -86,7 +86,7 @@ const ThoughtProcess: React.FC<ThoughtProcessProps> = React.memo(
     };
 
     return (
-      <Card className="w-full lg:w-2/5 xl:w-1/3 md:w-2/5 flex flex-col h-full overflow-hidden shadow-sm border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+      <Card className="w-full lg:w-2/5 xl:w-1/3 md:w-2/5 flex flex-col h-full overflow-hidden shadow-xs border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
         <CardHeader className="py-3 px-5 border-b border-gray-100 dark:border-gray-800 shrink-0">
           <div className="flex items-center justify-between">
             <CardTitle className="text-base">Thought Process</CardTitle>
@@ -112,7 +112,7 @@ const ThoughtProcess: React.FC<ThoughtProcessProps> = React.memo(
           )}
           {sessionId && thoughts.length > 0 ? (
             <div className="flex flex-col">
-              <div className="flex items-center justify-between mb-4 bg-gradient-to-r from-gray-50 to-transparent dark:from-gray-800/50 dark:to-transparent py-1 px-2 rounded-md">
+              <div className="flex items-center justify-between mb-4 bg-linear-to-r from-gray-50 to-transparent dark:from-gray-800/50 dark:to-transparent py-1 px-2 rounded-md">
                 <h3 className="font-medium text-sm text-gray-700 dark:text-gray-300">
                   Execution Path
                 </h3>
@@ -231,7 +231,7 @@ const ThoughtProcess: React.FC<ThoughtProcessProps> = React.memo(
                     </Card>
 
                     {showSeparatorAfter && (
-                      <div className="my-6 py-2 px-3 bg-gradient-to-r from-blue-50/50 to-transparent dark:from-blue-900/30 dark:to-transparent rounded-md flex items-center gap-2 animate-fade-in-up hover:from-blue-100 hover:to-transparent dark:hover:from-blue-800/30 transition-all duration-300">
+                      <div className="my-6 py-2 px-3 bg-linear-to-r from-blue-50/50 to-transparent dark:from-blue-900/30 dark:to-transparent rounded-md flex items-center gap-2 animate-fade-in-up hover:from-blue-100 hover:to-transparent dark:hover:from-blue-800/30 transition-all duration-300">
                         <div className="p-1.5 rounded-full bg-blue-50 dark:bg-blue-900/50 animate-pulse-glow">
                           <RefreshCw className="h-3.5 w-3.5 text-blue-500 dark:text-blue-400" />
                         </div>

@@ -16,7 +16,6 @@ import {
   MessageCircleQuestion,
   ChartArea,
   FileInput,
-  RefreshCw,
   Settings,
   Moon,
   Sun,
@@ -31,7 +30,7 @@ import {
 import FilePreview from "@/components/FilePreview";
 import { MessageComponent } from "@/components/MessageComponent";
 import type { Message, Model, FileUpload } from "@/types/chat";
-import { useAutoScroll } from "@/frontend/hooks/useAutoScroll";
+import { useAutoScroll } from "@/hooks/useAutoScroll";
 import { useTheme } from "next-themes";
 import MCPServerSettings from "@/components/MCPServerSettings";
 
@@ -58,7 +57,7 @@ interface ChatProps {
 
 const ThinkingIndicator: React.FC = () => {
   return (
-    <div className="flex flex-col space-y-3 p-4 bg-gradient-to-r from-blue-50 via-gray-50 to-gray-100 dark:from-blue-950/30 dark:via-gray-800/80 dark:to-gray-900 rounded-lg border border-blue-100 dark:border-blue-900/50 shadow-soft animate-expand-in">
+    <div className="flex flex-col space-y-3 p-4 bg-linear-to-r from-blue-50 via-gray-50 to-gray-100 dark:from-blue-950/30 dark:via-gray-800/80 dark:to-gray-900 rounded-lg border border-blue-100 dark:border-blue-900/50 shadow-soft animate-expand-in">
       <div className="flex items-center justify-between">
         <div className="text-gray-700 dark:text-gray-200 font-medium flex items-center">
           <div className="relative mr-3">
@@ -107,7 +106,7 @@ const Chat: React.FC<ChatProps> = ({
   const onMCPSettingsOpen = () => setIsSettingsOpen(true);
 
   return (
-    <Card className="w-full lg:w-3/5 xl:w-2/3 md:w-3/5 flex flex-col h-full shadow-sm border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+    <Card className="w-full lg:w-3/5 xl:w-2/3 md:w-3/5 flex flex-col h-full shadow-xs border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
       <CardHeader className="py-3 px-5 border-b border-gray-100 dark:border-gray-800">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
@@ -225,7 +224,7 @@ const Chat: React.FC<ChatProps> = ({
         {messages.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full animate-fade-in-up max-w-md mx-auto">
             <div className="relative mb-6 group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-primary to-blue-600 rounded-full opacity-75 blur-sm group-hover:opacity-100 transition duration-500 group-hover:duration-200"></div>
+              <div className="absolute -inset-1 bg-linear-to-r from-primary to-blue-600 rounded-full opacity-75 blur-xs group-hover:opacity-100 transition duration-500 group-hover:duration-200"></div>
               <Avatar className="w-16 h-16 relative">
                 <AvatarImage
                   src="/bedrock-logo.png"
@@ -244,7 +243,7 @@ const Chat: React.FC<ChatProps> = ({
             </p>
 
             <div className="grid grid-cols-1 gap-5 w-full">
-              <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800/20 dark:to-gray-900/40 rounded-xl border border-gray-100 dark:border-gray-800 hover-lift shadow-soft animate-fade-in delay-100">
+              <div className="flex items-center gap-4 p-4 bg-linear-to-r from-gray-50 to-gray-100 dark:from-gray-800/20 dark:to-gray-900/40 rounded-xl border border-gray-100 dark:border-gray-800 hover-lift shadow-soft animate-fade-in delay-100">
                 <div className="w-10 h-10 flex items-center justify-center rounded-full bg-blue-50 dark:bg-blue-900/30">
                   <MessageCircleQuestion className="text-blue-500 dark:text-blue-400 w-5 h-5" />
                 </div>
@@ -258,7 +257,7 @@ const Chat: React.FC<ChatProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800/20 dark:to-gray-900/40 rounded-xl border border-gray-100 dark:border-gray-800 hover-lift shadow-soft animate-fade-in delay-200">
+              <div className="flex items-center gap-4 p-4 bg-linear-to-r from-gray-50 to-gray-100 dark:from-gray-800/20 dark:to-gray-900/40 rounded-xl border border-gray-100 dark:border-gray-800 hover-lift shadow-soft animate-fade-in delay-200">
                 <div className="w-10 h-10 flex items-center justify-center rounded-full bg-green-50 dark:bg-green-900/30">
                   <ChartArea className="text-green-500 dark:text-green-400 w-5 h-5" />
                 </div>
@@ -272,7 +271,7 @@ const Chat: React.FC<ChatProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800/20 dark:to-gray-900/40 rounded-xl border border-gray-100 dark:border-gray-800 hover-lift shadow-soft animate-fade-in delay-300">
+              <div className="flex items-center gap-4 p-4 bg-linear-to-r from-gray-50 to-gray-100 dark:from-gray-800/20 dark:to-gray-900/40 rounded-xl border border-gray-100 dark:border-gray-800 hover-lift shadow-soft animate-fade-in delay-300">
                 <div className="w-10 h-10 flex items-center justify-center rounded-full bg-purple-50 dark:bg-purple-900/30">
                   <FileInput className="text-purple-500 dark:text-purple-400 w-5 h-5" />
                 </div>
@@ -344,7 +343,7 @@ const Chat: React.FC<ChatProps> = ({
                 disabled={
                   isLoading || isThinking || (!input.trim() && !currentUpload)
                 }
-                className="h-[48px] btn-hover bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 dark:from-blue-600 dark:to-blue-700 dark:hover:from-blue-700 dark:hover:to-blue-800 text-white px-5 rounded-lg shadow-md hover:shadow-lg transition-all duration-300"
+                className="h-[48px] btn-hover bg-linear-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 dark:from-blue-600 dark:to-blue-700 dark:hover:from-blue-700 dark:hover:to-blue-800 text-white px-5 rounded-lg shadow-md hover:shadow-lg transition-all duration-300"
               >
                 <Send className="h-4 w-4 mr-1" />
                 <span className="hidden sm:inline">Send</span>

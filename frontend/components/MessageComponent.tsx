@@ -198,7 +198,7 @@ const MessageComponentBase: React.FC<MessageComponentProps> = ({ message }) => {
             
             {message.role === "assistant" && (
               <div className="absolute -bottom-2 right-1 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
-                <Button size="icon" variant="ghost" className="h-6 w-6 bg-white dark:bg-gray-700 rounded-full shadow-sm" onClick={handleCopy}>
+                <Button size="icon" variant="ghost" className="h-6 w-6 bg-white dark:bg-gray-700 rounded-full shadow-xs" onClick={handleCopy}>
                   {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                 </Button>
               </div>

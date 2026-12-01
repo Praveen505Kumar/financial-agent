@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import { apiRequest } from "@/utils/api";
-import { toast } from "@/frontend/hooks/use-toast";
+import { toast } from "@/hooks/use-toast";
 import {
   readFileAsText,
   readFileAsBase64,

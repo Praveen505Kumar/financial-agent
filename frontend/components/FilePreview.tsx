@@ -56,7 +56,7 @@ const FilePreview: React.FC<FilePreviewProps> = ({
   }
 
   return (
-    <div className="relative inline-flex items-center rounded-lg border bg-card text-card-foreground shadow-sm w-16 h-16">
+    <div className="relative inline-flex items-center rounded-lg border bg-card text-card-foreground shadow-xs w-16 h-16">
       {isImage ? (
         <div className="relative w-full h-full">
           <Image

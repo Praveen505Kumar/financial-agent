@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import Chat from "@/components/Chat";
 import ThoughtProcess from "@/components/ThoughtProcess";
-import { useChat } from "@/frontend/hooks/useChat";
+import { useChat } from "@/hooks/useChat";
 import { models, regions } from "@/constants";
 import TopNavBar from "@/components/TopNavBar";
 import { CopilotSidebar } from "@copilotkit/react-core/v2";
@@ -35,7 +35,7 @@ export default function AIChat() {
       <TopNavBar features={navFeatures} onReset={actions.handleReset} />
       <CopilotSidebar />
 
-      <div className="bg-gradient-to-b from-gray-50/80 via-white to-blue-50/30 dark:from-gray-900 dark:via-gray-900/95 dark:to-blue-950/10">
+      <div className="bg-linear-to-b from-gray-50/80 via-white to-blue-50/30 dark:from-gray-900 dark:via-gray-900/95 dark:to-blue-950/10">
         <div className="flex-1 flex p-4 pt-0 gap-4 h-[calc(100vh-4rem)] justify-between">
           <Chat
             messages={messages}
