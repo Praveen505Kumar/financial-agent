@@ -1,6 +1,7 @@
 import logging
 from typing import Any
 
+from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, StateGraph
 
 from app.libs.nodes import (
@@ -8,7 +9,9 @@ from app.libs.nodes import (
     create_visualization,
     execute_document_generation,
     execute_financial_analysis,
+    finalize,
     handle_chat,
+    init_session,
     prepare_financial_analysis,
     process_file,
     process_router,
@@ -34,6 +37,7 @@ def create_workflow_graph():
     logger.info("Compiling workflow graph")
     graph = StateGraph(GraphState)
 
+    graph.add_node("init_session", init_session)
     graph.add_node("process_router", process_router)
     graph.add_node("classify_request", classify_request)
     graph.add_node("prepare_financial_analysis", prepare_financial_analysis)
@@ -42,8 +46,9 @@ def create_workflow_graph():
     graph.add_node("create_visualization", create_visualization)
     graph.add_node("handle_chat", handle_chat)
     graph.add_node("execute_document_generation", execute_document_generation)
+    graph.add_node("finalize", finalize)
 
-    graph.set_entry_point("process_router")
+    graph.set_entry_point("init_session")
 
     graph.add_conditional_edges("process_router", lambda state: state["route_to"])
 
@@ -65,12 +70,14 @@ def create_workflow_graph():
     # Add conditional edge for visualization retry logic
     graph.add_conditional_edges("create_visualization", lambda state: state["route_to"])
 
+    graph.add_edge("init_session", "process_router")
     graph.add_edge("prepare_financial_analysis", "execute_financial_analysis")
-    graph.add_edge("execute_financial_analysis", END)
-    graph.add_edge("execute_document_generation", END)
-    graph.add_edge("handle_chat", END)
+    graph.add_edge("execute_financial_analysis", "finalize")
+    graph.add_edge("execute_document_generation", "finalize")
+    graph.add_edge("handle_chat", "finalize")
+    graph.add_edge("finalize", END)
 
-    _compiled_graph = graph.compile()
+    _compiled_graph = graph.compile(checkpointer=MemorySaver())
     return _compiled_graph
 
 
@@ -93,7 +100,9 @@ async def process_messages_with_graph(
         local_graph = _get_or_create_graph_instance()
 
         # Use ConversationMemoryManager for state persistence instead of LangGraph sessions
-        final_state = await local_graph.ainvoke(state)
+        final_state = await local_graph.ainvoke(
+            state, config={"configurable": {"thread_id": session_id}}
+        )
 
         answer = final_state.get("answer", "I wasn't able to generate a response.")
 

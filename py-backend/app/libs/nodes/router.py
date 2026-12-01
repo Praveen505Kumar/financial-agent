@@ -13,6 +13,15 @@ from app.libs.utils import (
 logger = logging.getLogger(__name__)
 
 
+def _as_dict(msg):
+    if isinstance(msg, dict):
+        return msg
+    role = {"human": "user", "ai": "assistant", "system": "system"}.get(
+        getattr(msg, "type", ""), "user"
+    )
+    return {"role": role, "content": msg.content}
+
+
 @with_thought_callback(category="analysis", node_name="Router")
 def process_router(state: GraphState) -> GraphState:
     logger.info("Router preprocessing and routing...")
@@ -30,6 +39,7 @@ def process_router(state: GraphState) -> GraphState:
 
     user_message = None
     for msg in reversed(new_state.get("messages", [])):
+        msg = _as_dict(msg)
         if msg.get("role") == "user":
             user_message = msg
             break
