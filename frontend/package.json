@@ -3,19 +3,22 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently \"npm run client-dev\" \"npm run server-dev\"",
+    "dev-server": "concurrently \"npm run client-dev\" \"npm run server-dev\"",
+    "dev": "npm run client-dev",
     "build": "next build",
     "start": "concurrently \"npm run client-start\" \"npm run server-start\"",
     "lint": "next lint",
     "kill-port": "npx kill-port 8000",
     "client-dev": "next dev",
     "client-start": "next start",
-    "server-dev": "npm run kill-port && uv run --directory py-backend uvicorn app.app:app --host 0.0.0.0 --port 8000 --reload",
-    "server-start": "uv run --directory py-backend uvicorn app.app:app --host 0.0.0.0 --port 8000"
+    "server-dev": "npm run kill-port && uv run --directory ./py-backend uvicorn app.app:app --host 0.0.0.0 --port 8000 --reload",
+    "server-start": "uv run --directory ./py-backend uvicorn app.app:app --host 0.0.0.0 --port 8000"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.29.0",
+    "@ag-ui/client": "^1.0.2",
     "@aws-sdk/client-bedrock-runtime": "^3.679.0",
+    "@copilotkit/react-core": "^1.90.2",
+    "@copilotkit/runtime": "^1.90.2",
     "@radix-ui/react-avatar": "^1.1.1",
     "@radix-ui/react-checkbox": "^1.3.0",
     "@radix-ui/react-dialog": "^1.1.12",

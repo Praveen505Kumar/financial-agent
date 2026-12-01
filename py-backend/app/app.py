@@ -4,6 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from ag_ui_langgraph import LangGraphAgent, add_langgraph_fastapi_endpoint
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -75,6 +76,12 @@ async def startup_event():
     create_workflow_graph_func = graph_module.create_workflow_graph
     workflow_graph = create_workflow_graph_func()
     logger.info("Workflow graph compiled successfully")
+    agui_agent = LangGraphAgent(
+        name="financial_agent",
+        description="Financial analysis assistant",
+        graph=workflow_graph,
+    )
+    add_langgraph_fastapi_endpoint(app, agui_agent, "/agui")
 
     current_dir = os.path.dirname(os.path.abspath(__file__))
     libs_dir = os.path.join(current_dir, "libs")
